@@ -1,0 +1,96 @@
+/* Hide navbar and footer on admin chats page */
+.hidden-navbar {
+  display: none !important;
+}
+
+.hidden-footer {
+  display: none !important;
+}
+
+/* Smooth message scrolling - simplified */
+div[class*="overflow-y-auto"] {
+  scroll-padding-bottom: 20px;
+}
+
+/* Message input focus styling */
+input[type="text"]:focus {
+  outline: none;
+}
+
+/* Chat container optimization */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Scrollbar styling for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Custom scrollbar classes */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-thumb-white\/20::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.scrollbar-track-transparent::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Message bubble optimizations - simplified */
+.message-bubble {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  max-width: 90%;
+  min-width: 200px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .lg\:grid-cols-\[0\.92fr_1\.4fr\] {
+    grid-template-columns: 1fr;
+  }
+  
+  .h-\[75vh\] {
+    height: 85vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .h-\[75vh\] {
+    height: 90vh;
+  }
+  
+  .px-6 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .max-w-\[70\%\] {
+    max-width: 90%;
+  }
+  
+  .message-bubble {
+    max-width: 90%;
+  }
+}

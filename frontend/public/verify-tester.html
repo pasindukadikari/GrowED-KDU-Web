@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Verification Tester</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1 {
+      color: #0066cc;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 10px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    button {
+      background-color: #0066cc;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background-color: #f9f9f9;
+      min-height: 100px;
+    }
+    .error {
+      color: #d9534f;
+    }
+    .success {
+      color: #5cb85c;
+    }
+  </style>
+</head>
+<body>
+  <h1>Email Verification Tester</h1>
+  <p>Use this page to test email verification functionality with the backend API.</p>
+  
+  <div class="form-group">
+    <label for="apiBase">API Base URL:</label>
+    <input type="text" id="apiBase" value="http://localhost:4001" />
+  </div>
+
+  <h2>1. Send Verification Code</h2>
+  <div class="form-group">
+    <label for="email">Email:</label>
+    <input type="email" id="email" placeholder="test@kdu.ac.lk" />
+  </div>
+  <button onclick="resendVerification()">Resend Code</button>
+  
+  <h2>2. Verify Code</h2>
+  <div class="form-group">
+    <label for="code">Verification Code:</label>
+    <input type="text" id="code" placeholder="123456" />
+  </div>
+  <button onclick="verifyCode()">Verify Code</button>
+  
+  <div class="result" id="result">
+    <em>Results will appear here...</em>
+  </div>
+
+  <script>
+    async function resendVerification() {
+      const result = document.getElementById('result');
+      const email = document.getElementById('email').value;
+      const apiBase = document.getElementById('apiBase').value;
+      
+      if (!email) {
+        result.innerHTML = '<span class="error">Please enter an email address</span>';
+        return;
+      }
+      
+      result.innerHTML = 'Sending verification code...';
+      
+      try {
+        const response = await fetch(`${apiBase}/api/resend-verification`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email }),
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          result.innerHTML = `
+            <span class="success">
+              Verification code sent successfully!<br>
+              ${data.message || ''}
+            </span>
+          `;
+        } else {
+          result.innerHTML = `
+            <span class="error">
+              Error: ${data.error || 'Unknown error'}<br>
+              Status: ${response.status}
+            </span>
+          `;
+        }
+      } catch (err) {
+        result.innerHTML = `
+          <span class="error">
+            Network error: ${err.message}<br>
+            Make sure the server is running and the API Base URL is correct.
+          </span>
+        `;
+      }
+    }
+    
+    async function verifyCode() {
+      const result = document.getElementById('result');
+      const email = document.getElementById('email').value;
+      const code = document.getElementById('code').value;
+      const apiBase = document.getElementById('apiBase').value;
+      
+      if (!email || !code) {
+        result.innerHTML = '<span class="error">Please enter both email and verification code</span>';
+        return;
+      }
+      
+      result.innerHTML = 'Verifying code...';
+      
+      try {
+        const response = await fetch(`${apiBase}/api/verify`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email, code }),
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          result.innerHTML = `
+            <span class="success">
+              Verification successful!<br>
+              ${data.message || ''}
+            </span>
+          `;
+        } else {
+          result.innerHTML = `
+            <span class="error">
+              Error: ${data.error || 'Unknown error'}<br>
+              Status: ${response.status}
+            </span>
+          `;
+        }
+      } catch (err) {
+        result.innerHTML = `
+          <span class="error">
+            Network error: ${err.message}<br>
+            Make sure the server is running and the API Base URL is correct.
+          </span>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

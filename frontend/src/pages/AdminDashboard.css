@@ -1,0 +1,13 @@
+/* Hide navbar and footer on admin dashboard */
+.hidden-navbar {
+  display: none !important;
+}
+
+.hidden-footer {
+  display: none !important;
+}
+
+/* Ensure main content uses full viewport */
+.admin-dashboard-full {
+  min-height: 100vh;
+}

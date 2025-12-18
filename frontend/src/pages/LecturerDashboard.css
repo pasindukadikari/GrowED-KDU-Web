@@ -1,0 +1,58 @@
+/* Hide navbar and footer on lecturer dashboard */
+.hidden-navbar {
+  display: none !important;
+}
+
+.hidden-footer {
+  display: none !important;
+}
+
+/* Button hover and focus states */
+button {
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+/* Quick action cards */
+.group {
+  transition: all 0.3s ease;
+}
+
+.group:hover {
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.1);
+}
+
+/* Scrollbar styling for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Section spacing optimization */
+section {
+  scroll-behavior: smooth;
+}
+
+/* Grid responsiveness */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+}

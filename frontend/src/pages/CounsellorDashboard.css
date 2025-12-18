@@ -1,0 +1,56 @@
+/* Hide navbar and footer on counsellor dashboard */
+.hidden-navbar {
+  display: none !important;
+}
+
+.hidden-footer {
+  display: none !important;
+}
+
+/* Smooth transitions */
+button {
+  transition: all 0.2s ease;
+}
+
+/* Appointment list scrolling */
+div[class*="space-y-4"] {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar styling for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Notification dropdown - ensure it appears above all content */
+.relative.z-50 {
+  z-index: 9999 !important;
+  position: relative !important;
+}
+
+.relative.z-50 .absolute {
+  z-index: 9999 !important;
+  position: absolute !important;
+}
+
+/* Grid layout optimization */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+}

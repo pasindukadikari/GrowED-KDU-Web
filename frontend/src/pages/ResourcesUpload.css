@@ -1,0 +1,8 @@
+/* Hide navbar and footer on resources upload page */
+.hidden-navbar {
+  display: none !important;
+}
+
+.hidden-footer {
+  display: none !important;
+}

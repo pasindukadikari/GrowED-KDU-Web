@@ -1,0 +1,79 @@
+/* Custom scrollbar for approval details modal */
+.approval-details-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.approval-details-modal::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.approval-details-modal::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.approval-details-modal::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Animation for status badges */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.status-pending {
+  animation: pulse 2s infinite;
+}
+
+/* Hover effects for approval cards */
+.approval-card {
+  transition: all 0.3s ease;
+}
+
+.approval-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Loading spinner */
+.loading-spinner {
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-top: 2px solid #6366f1;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .approval-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .approval-filters {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .approval-actions {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .approval-card-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+}

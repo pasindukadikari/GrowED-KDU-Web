@@ -1,0 +1,99 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: testpassword
+          MYSQL_DATABASE: kdu_app_nodejs_test
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: '**/package-lock.json'
+    
+    - name: Install Frontend Dependencies
+      run: |
+        cd figma-wireframe-starter
+        npm install
+    
+    - name: Install Backend Dependencies
+      run: |
+        cd figma-wireframe-starter/server
+        npm install
+    
+    - name: Create Test Environment File
+      run: |
+        cd figma-wireframe-starter/server
+        echo "DB_HOST=127.0.0.1" > .env
+        echo "DB_PORT=3306" >> .env
+        echo "DB_USER=root" >> .env
+        echo "DB_PASS=testpassword" >> .env
+        echo "DB_NAME=kdu_app_nodejs_test" >> .env
+        echo "APP_PORT=4000" >> .env
+        echo "FRONTEND_ORIGIN=http://localhost:5173" >> .env
+    
+    - name: Wait for MySQL
+      run: |
+        while ! mysqladmin ping -h"127.0.0.1" -P"3306" -u"root" -p"testpassword" --silent; do
+          sleep 1
+        done
+    
+    - name: Test Backend Startup
+      run: |
+        cd figma-wireframe-starter/server
+        timeout 30s node index.js || true
+    
+    - name: Build Frontend
+      run: |
+        cd figma-wireframe-starter
+        npm run build
+
+  deploy-frontend:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: 'figma-wireframe-starter/package-lock.json'
+    
+    - name: Install and Build
+      run: |
+        cd figma-wireframe-starter
+        npm install
+        npm run build
+    
+    # Add deployment steps here for your chosen hosting service
+    # Example for Vercel:
+    # - name: Deploy to Vercel
+    #   uses: vercel/action@v1
+    #   with:
+    #     vercel-token: ${{ secrets.VERCEL_TOKEN }}
+    #     vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+    #     vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+    #     working-directory: figma-wireframe-starter

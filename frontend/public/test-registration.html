@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Test</title>
+</head>
+<body>
+    <h1>Registration Test</h1>
+    <form id="testForm">
+        <input type="text" id="firstName" placeholder="First Name" value="Jane" required><br><br>
+        <input type="text" id="lastName" placeholder="Last Name" value="Smith" required><br><br>
+        <input type="email" id="email" placeholder="Email" value="jane.smith@test.com" required><br><br>
+        <input type="password" id="password" placeholder="Password" value="password123" required><br><br>
+        <button type="submit">Register</button>
+    </form>
+    
+    <div id="result"></div>
+    
+    <script>
+        document.getElementById('testForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Sending request...';
+            
+            try {
+                const response = await fetch('http://localhost:4000/api/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        firstName: document.getElementById('firstName').value,
+                        lastName: document.getElementById('lastName').value,
+                        email: document.getElementById('email').value,
+                        password: document.getElementById('password').value,
+                        role: 'STUDENT'
+                    }),
+                });
+                
+                const data = await response.json();
+                console.log('Response:', data);
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `Success: ${data.message}`;
+                    resultDiv.style.color = 'green';
+                } else {
+                    resultDiv.innerHTML = `Error: ${data.error}`;
+                    resultDiv.style.color = 'red';
+                }
+            } catch (err) {
+                console.error('Error:', err);
+                resultDiv.innerHTML = `Network error: ${err.message}`;
+                resultDiv.style.color = 'red';
+            }
+        });
+    </script>
+</body>
+</html>
